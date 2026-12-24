@@ -1,13 +1,15 @@
-{
-  "name": "Computer Study",
-  "category": "School Study",
-  "description": "Computer ki shuruaati padhai",
-  "icon": "💻",
-  "price": 10,
-  "pdf": [
-    {
-      "title": "Computer Notes",
-      "file": "computer1.pdf"
-    }
-  ]
-}
+[
+  {
+    "name": "Computer Study",
+    "category": "School Study",
+    "description": "Computer ki shuruaati padhai",
+    "icon": "💻",
+    "price": 10,
+    "pdf": [
+      {
+        "title": "Computer Notes",
+        "file": "computer1.pdf"
+      }
+    ]
+  }
+]
