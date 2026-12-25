@@ -1,3 +1,4 @@
+
 [
   {
     "name": "Computer Study",
@@ -11,13 +12,11 @@
         "file": "computer1.pdf"
       }
     ]
-  }
-]
-[
+  },
   {
     "name": "Rbse class 11",
     "category": "School education",
-    "icon": "📘",
+    "icon": "📚",
     "description": "Science stream",
     "price": 1,
     "hide": false,
