@@ -13,3 +13,15 @@
     ]
   }
 ]
+[
+  {
+    "name": "Rbse class 11",
+    "category": "School education",
+    "icon": "📘",
+    "description": "Science stream",
+    "price": 1,
+    "hide": false,
+    "pdf": [],
+    "test": []
+  }
+]
