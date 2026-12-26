@@ -99,7 +99,16 @@
       "icon": "🧬",
       "color": "#059669",
       "chapters": [
-        "जीव जगत",
+        {
+  "name": "जीव जगत",
+  "notes": [
+    {
+      "title": "जीव जगत NEET Notes PDF",
+      "file": "Jeev_Jagat_NEET_Notes.pdf",
+      "type": "pdf"
+    }
+  ]
+},
         {
   "name": "जीव जगत का वर्गीकरण",
   "notes": [
@@ -292,4 +301,4 @@
       "chapters": []
     }
   ]
-}
+},
