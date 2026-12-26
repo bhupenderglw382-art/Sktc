@@ -156,7 +156,16 @@
               }
             ]
           },
-        "पादप वृद्धि एवं परिवर्धन",
+                  {
+            "name": "पादप वृद्धि एवं परिवर्धन",
+            "notes": [
+              {
+                "title": "पादप वृद्धि एवं परिवर्धन NEET Notes PDF",
+                "file": "Padap_Vriddhi_Parivardhan_NEET.pdf",
+                "type": "pdf"
+              }
+            ]
+          },
                 {
             "name": "श्वसन एवं गैसों का विनिमय",
             "notes": [
