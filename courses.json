@@ -292,7 +292,7 @@
   "category": "Competitive Exams",
   "icon": "🩺",
   "description": "Dream MBBS... We Make It Possible! | Study Smart • Score High",
-  "price": 100,
+  "price": false,
   "hide": false,
   "pdf": [],
   "test": [],
