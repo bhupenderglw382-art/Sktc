@@ -119,7 +119,16 @@
     }
   ]
 },
-        "वनस्पति जगत",
+        {
+  "name": "वनस्पति जगत",
+  "notes": [
+    {
+      "title": "वनस्पति जगत NEET Notes PDF",
+      "file": "Vanaspati_Jagat_NEET_Notes.pdf",
+      "type": "pdf"
+    }
+  ]
+},
         "प्राणी जगत",
         {
   "name": "पुष्पी पादपों की आकारिकी",
