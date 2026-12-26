@@ -260,4 +260,37 @@
     }
   ]
 }
-]
+],
+{
+  "name": "NEET Complete Course",
+  "category": "NEET",
+  "icon": "🩺",
+  "description": "Dream MBBS... We Make It Possible! | Study Smart • Score High",
+  "price": 1,
+  "hide": false,
+  "pdf": [],
+  "test": [],
+  "subjects": [
+    {
+      "name": "Physics",
+      "hindiName": "भौतिक विज्ञान",
+      "icon": "⚛️",
+      "color": "#9333EA",
+      "chapters": []
+    },
+    {
+      "name": "Chemistry",
+      "hindiName": "रसायन विज्ञान",
+      "icon": "🧪",
+      "color": "#16A34A",
+      "chapters": []
+    },
+    {
+      "name": "Biology",
+      "hindiName": "जीव विज्ञान",
+      "icon": "🧬",
+      "color": "#06B6D4",
+      "chapters": []
+    }
+  ]
+}
