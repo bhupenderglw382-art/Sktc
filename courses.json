@@ -129,7 +129,16 @@
     }
   ]
 },
-        "प्राणी जगत",
+        {
+  "name": "प्राणी जगत",
+  "notes": [
+    {
+      "title": "प्राणी जगत NEET Notes PDF",
+      "file": "Prani_Jagat_NEET_Notes.pdf",
+      "type": "pdf"
+    }
+  ]
+},
         {
   "name": "पुष्पी पादपों की आकारिकी",
   "notes": [
