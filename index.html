@@ -379,7 +379,8 @@ async function verifyKey(){
 function saveUnlocked(name){try{const l=JSON.parse(localStorage.getItem('sktc_unlocked'))||[];if(!l.includes(name))localStorage.setItem('sktc_unlocked',JSON.stringify([...l,name]))}catch(e){}}
 async function restoreKeys(){
   try{(JSON.parse(localStorage.getItem('sktc_unlocked'))||[]).forEach(n=>unlockedCourses.add(n))}catch(e){}
- for(const k of savedKeys())if(await keyIsValid(k.name,k.num,k.key))unlockedCourses.add(k.name);
+ // पहले से सेव key डालते समय जाँची जा चुकी है, इसलिए key बदलने पर भी course खुला रहे
+ for(const k of savedKeys())unlockedCourses.add(k.name);
  renderCourses();
 }
 function closeModal(){document.getElementById('payModal').classList.remove('show')}
