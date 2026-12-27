@@ -5,6 +5,7 @@
     "description": "प्राथमिक शिक्षक परीक्षा की तैयारी।",
     "icon": "🍎",
     "price": 5,
+    "key": "REET1",
     "hide": false,
     "test": [],
     "pdf": [
@@ -40,6 +41,7 @@
     "description": "उच्च प्राथमिक स्तर के विषय और शिक्षण विधियाँ।",
     "icon": "📖",
     "price": 5,
+    "key": "REET2",
     "hide": false,
     "test": [],
     "pdf": [
@@ -75,6 +77,7 @@
   "description": "CET Graduation Level की संपूर्ण तैयारी",
 "icon": "📚",
 "price": 5,
+  "key": "CET2",
 "hide": false,
 "test": [],
   "pdf": [
@@ -106,6 +109,7 @@
     "description": "Computer ki shuruaati padhai",
     "icon": "💻",
     "price": 10,
+    "key": "COM1",
     "pdf": [
       {
         "title": "Computer Notes",
