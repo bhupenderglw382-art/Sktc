@@ -907,7 +907,7 @@ renderCourses();
 </script>
 <script>
 // GitHub की courses.json और Notice.json से announcement, नए course, price, hide और PDF
-const REMOTE='https://raw.githubusercontent.com/bhupenderglw382-art/Sktc/main/';
+const REMOTE=new URL('./',location.href).href;
 const BASE_COURSES=courses.map(c=>[...c]);
 let remoteInfo={};
 function remoteHidden(name){return !!(remoteInfo[name]||{}).hide;}

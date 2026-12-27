@@ -19,6 +19,8 @@ self.addEventListener('fetch',e=>{
   const lib=['cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'].includes(url.hostname);
   // बाकी सब (GitHub की JSON, news) सीधे इंटरनेट से
   if(!same&&!lib)return;
+  // courses, banners, notice हमेशा ताज़ा लाओ
+  if(url.searchParams.has('t'))return;
   // बड़ी पेज-फ़ाइलें app खुद save करता है
   if(/(pyq-pages|shift-papers|grad-syllabus)\.json$/.test(url.pathname))return;
 
