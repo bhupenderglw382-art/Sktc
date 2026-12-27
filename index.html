@@ -360,7 +360,9 @@ async function makeQR(){
  }catch(e){box.textContent='QR नहीं बना। इंटरनेट जाँचें या Pay Now दबाएँ।';}
 }
 async function keyIsValid(course,num,key){
- if(key.toUpperCase()===FIXED_KEY)return true;
+ // courses.json में "key" हो तो सिर्फ़ वही चलेगी, वरना FIXED_KEY
+  const own=(remoteInfo[course]||{}).key;
+  if(key.toUpperCase()===(own||FIXED_KEY))return true;
  try{
   const sig=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
   const pk=await crypto.subtle.importKey('jwk',PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
@@ -975,7 +977,7 @@ function applyCourses(list){
   if(x.description)c[3]=clean(x.description);
   const price=Number(x.price),img=clean(x.image);
   if(/^https:\/\//.test(img))c[5]=img;else if(/\.(jpe?g|png|webp)$/i.test(img))c[5]=REMOTE+encodeURI(img);
-  remoteInfo[name]={price:price>=1?price:(String(x.price).trim()==='0'?0:null),hide:x.hide===true,date:clean(x.date),pdfs:pdfList(x.pdf),tests:testList(x.test),subjects:Array.isArray(x.subjects)?x.subjects:[]};
+  remoteInfo[name]={key:String(x.key??'').replace(/\s/g,'').toUpperCase(),price:price>=1?price:(String(x.price).trim()==='0'?0:null),hide:x.hide===true,date:clean(x.date),pdfs:pdfList(x.pdf),tests:testList(x.test),subjects:Array.isArray(x.subjects)?x.subjects:[]};
  });
  // नए course को उसी category की photo दें
  next.forEach(c=>{if(!c[4])c[4]=(BASE_COURSES.find(b=>b[1]===c[1])||BASE_COURSES[0])[4];});
