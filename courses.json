@@ -1,5 +1,35 @@
-
 [
+{
+  "name": "CET Graduation Level",
+  "category": "Rajasthan Exams",
+  "description": "CET Graduation Level की संपूर्ण तैयारी",
+"icon": "📚",
+"price": 5,
+"hide": false,
+"test": [],
+  "pdf": [
+    {
+      "title": "राजस्थान GK Notes",
+      "file": "Rajasthan_GK_QA.pdf"
+    },
+    {
+      "title": "हिन्दी एवं English Notes",
+      "file": "Hindi_English.pdf"
+    },
+    {
+      "title": "गणित Notes",
+      "file": "Math.pdf"
+    },
+    {
+      "title": "कंप्यूटर Notes",
+      "file": "Computer.pdf"
+    },
+    {
+      "title": "विज्ञान एवं तकनीक Notes",
+      "file": "Science_Tech.pdf"
+    }
+  ]
+},
   {
     "name": "Computer Study",
     "category": "School Study",
