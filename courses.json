@@ -1,4 +1,74 @@
 [
+  {
+    "name": "REET Level 1",
+    "category": "TEACHING EXAMS",
+    "description": "प्राथमिक शिक्षक परीक्षा की तैयारी।",
+    "icon": "🍎",
+    "price": 5,
+    "hide": false,
+    "test": [],
+    "pdf": [
+      {
+        "title": "राजस्थान GK Notes",
+        "file": "Rajasthan_GK_QA.pdf"
+      },
+      {
+        "title": "हिंदी एवं English Notes",
+        "file": "Hindi_English.pdf"
+      },
+      {
+        "title": "गणित Notes",
+        "file": "Math.pdf"
+      },
+      {
+        "title": "कंप्यूटर Notes",
+        "file": "Computer.pdf"
+      },
+      {
+        "title": "विज्ञान एवं तकनीक Notes",
+        "file": "Science_Tech.pdf"
+      },
+      {
+        "title": "Current Affairs 2026",
+        "file": "Current_Affairs_2026.pdf"
+      }
+    ]
+  },
+  {
+    "name": "REET Level 2",
+    "category": "TEACHING EXAMS",
+    "description": "उच्च प्राथमिक स्तर के विषय और शिक्षण विधियाँ।",
+    "icon": "📖",
+    "price": 5,
+    "hide": false,
+    "test": [],
+    "pdf": [
+      {
+        "title": "राजस्थान GK Notes",
+        "file": "Rajasthan_GK_QA.pdf"
+      },
+      {
+        "title": "हिंदी एवं English Notes",
+        "file": "Hindi_English.pdf"
+      },
+      {
+        "title": "गणित Notes",
+        "file": "Math.pdf"
+      },
+      {
+        "title": "कंप्यूटर Notes",
+        "file": "Computer.pdf"
+      },
+      {
+        "title": "विज्ञान एवं तकनीक Notes",
+        "file": "Science_Tech.pdf"
+      },
+      {
+        "title": "Current Affairs 2026",
+        "file": "Current_Affairs_2026.pdf"
+      }
+    ]
+  },
 {
   "name": "CET Graduation Level",
   "category": "Rajasthan Exams",
