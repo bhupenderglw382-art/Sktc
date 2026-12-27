@@ -319,22 +319,45 @@ function showOptions(){
  modal(`<p>भुगतान का तरीका चुनें।</p><div class="stack"><button class="btn" onclick="payUPI()">💳 Pay Now</button><button class="btn" onclick="askNumber()">🔳 QR Code</button><button class="btn secondary" onclick="closeModal()">बंद करें</button></div>`);
 }
 function savedNumber(){try{return localStorage.getItem('sktc_number')||''}catch(e){return ''}}
-function askNumber(){
- modal(`<p>Verification key पाने के लिए अपना WhatsApp नंबर डालें। WhatsApp खुलने पर <b>Send</b> दबाएँ।</p><input class="field" id="waNum" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का WhatsApp नंबर" value="${savedNumber()}"><p class="err" id="err"></p><div class="stack"><button class="btn" onclick="requestKey()">Key माँगें</button><button class="btn secondary" onclick="showOptions()">वापस</button></div>`);
-}
 let buyerNumber='';
 function waLink(){return 'https://wa.me/'+OWNER_WHATSAPP+'?text='+encodeURIComponent('SKTC PLUS Key चाहिए\nकोर्स: '+selected+'\nमेरा WhatsApp: '+buyerNumber+'\nराशि: ₹'+priceOf(selected)+' (भुगतान का screenshot भेज रहा/रही हूँ)')}
-function requestKey(){
+// भुगतान के बाद: नंबर → WhatsApp → key
+// पहले सिर्फ़ नंबर; Key माँगने के बाद ही Key वाला box
+function askedKey(){try{return localStorage.getItem('sktc_asked_'+selected)==='1'}catch(e){return false}}
+function keyForm(){
+ return `<input class="field" id="waNum" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का WhatsApp नंबर" value="${savedNumber()}"><div class="stack"><button class="btn" onclick="requestKey()">WhatsApp पर Key माँगें</button></div><p class="err" id="err"></p><div id="keyStep" style="display:${askedKey()?'block':'none'}"><input class="field" id="keyInput" placeholder="Verification key यहाँ paste करें" autocomplete="off"><div class="stack"><button class="btn" onclick="verifyKey()">Verify करके Unlock करें</button></div></div><div class="stack" style="margin-top:12px"><button class="btn secondary" onclick="showOptions()">वापस</button></div>`;
+}
+function readNumber(){
  const num=document.getElementById('waNum').value.trim();
- if(!/^[6-9]\d{9}$/.test(num)){document.getElementById('err').textContent='सही 10 अंकों का नंबर डालें।';return}
+ if(!/^[6-9]\d{9}$/.test(num)){document.getElementById('err').textContent='सही 10 अंकों का WhatsApp नंबर डालें।';return false}
  buyerNumber=num;
  try{localStorage.setItem('sktc_number',num)}catch(e){}
- showQR();
+ document.getElementById('err').textContent='';
+ return true;
+}
+function requestKey(){
+ if(!readNumber())return;
+ try{localStorage.setItem('sktc_asked_'+selected,'1')}catch(e){}
+ document.getElementById('keyStep').style.display='block';
  // सीधे WhatsApp ऐप की chat खुलती है
  window.location.href=waLink().replace('https://wa.me/','whatsapp://send?phone=').replace('?text=','&text=');
 }
+function askNumber(){showQR();}
 function showQR(){
- modal(`<p>किसी दूसरे मोबाइल के UPI ऐप से scan करके या नीचे की UPI ID पर ₹${priceOf(selected)} भेजें।</p>${priceOf(selected)===5?'<div class="qr">'+QR_SVG+'</div>':''}<p style="text-align:center">${UPI_ID}</p><input class="field" id="keyInput" placeholder="Verification key यहाँ paste करें" autocomplete="off"><p class="err" id="err"></p><div class="stack"><button class="btn" onclick="verifyKey()">Verify करके Unlock करें</button><a class="btn secondary" style="text-align:center;text-decoration:none" href="${waLink()}" target="_blank" rel="noopener">WhatsApp संदेश दोबारा भेजें</a><button class="btn secondary" onclick="closeModal()">बंद करें</button></div>`);
+ modal(`<p>पहले किसी दूसरे मोबाइल से scan करके QR scan करके ₹${priceOf(selected)} भेजें। फिर अपना WhatsApp नंबर डालें।</p><div class="qr" id="qrBox">${priceOf(selected)===5?QR_SVG:''}</div>`+keyForm());
+ makeQR();
+}
+// ₹5 के अलावा बाकी कीमत का QR यहीं बनता है
+async function makeQR(){
+ const box=document.getElementById('qrBox'),amount=priceOf(selected);
+ if(!box||amount===5)return;
+ const link='upi://pay?'+new URLSearchParams({pa:UPI_ID,pn:'SKTC PLUS',am:amount.toFixed(2),cu:'INR',tn:'SKTC PLUS - '+selected}).toString().replace(/\+/g,'%20');
+ try{
+  await addScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');
+  box.textContent='';box.style.background='#fff';box.style.padding='12px';
+  new QRCode(box,{text:link,width:216,height:216,correctLevel:QRCode.CorrectLevel.M});
+  box.querySelectorAll('img,canvas').forEach(x=>x.style.maxWidth='100%');
+ }catch(e){box.textContent='QR नहीं बना। इंटरनेट जाँचें या Pay Now दबाएँ।';}
 }
 async function keyIsValid(course,num,key){
  if(key.toUpperCase()===FIXED_KEY)return true;
@@ -346,6 +369,7 @@ async function keyIsValid(course,num,key){
 }
 function savedKeys(){try{return JSON.parse(localStorage.getItem('sktc_keys'))||[]}catch(e){return []}}
 async function verifyKey(){
+ if(!readNumber())return;
  const name=selected,num=buyerNumber,key=document.getElementById('keyInput').value.replace(/\s/g,'');
  if(!await keyIsValid(name,num,key)){document.getElementById('err').textContent='Key गलत है। यह इसी कोर्स और इसी नंबर के लिए होनी चाहिए।';return}
  try{localStorage.setItem('sktc_keys',JSON.stringify([...savedKeys(),{name,num,key}]))}catch(e){}
@@ -360,10 +384,11 @@ async function restoreKeys(){
 }
 function closeModal(){document.getElementById('payModal').classList.remove('show')}
 function payUPI(){
- pendingUnlock=selected;leftApp=false;payStartedAt=Date.now();
+ // वापस आने पर course अपने-आप नहीं खुलेगा, key माँगी जाएगी
+ modal(`<p>भुगतान के बाद अपना WhatsApp नंबर डालें।</p>`+keyForm());
  const params=new URLSearchParams({pa:UPI_ID,pn:'SKTC PLUS',am:priceOf(selected).toFixed(2),cu:'INR',tn:'SKTC PLUS - '+selected});
- // UPI app पर जाने के बाद वापस लौटने पर कोर्स खुल जाएगा।
- window.location.href='upi://pay?'+params.toString();
+ const link='upi://pay?'+params.toString().replace(/\+/g,'%20');
+ window.location.href=link;
 }
 function unlockAfterReturn(){
  if(!pendingUnlock || !leftApp || document.hidden)return;
@@ -747,7 +772,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderFest
 async function pageData(file){
  let c,r;try{c=await caches.open('sktc-pages-v1');r=await c.match(file);}catch(e){}
  if(!r){
-  r=await fetch(file);if(!r.ok)throw new Error(r.status);
+  r=await fetch(REMOTE+file);if(!r.ok)throw new Error(r.status);
   try{await c.put(file,r.clone());}catch(e){}
  }
  return r.json();
@@ -907,7 +932,8 @@ renderCourses();
 </script>
 <script>
 // GitHub की courses.json और Notice.json से announcement, नए course, price, hide और PDF
-const REMOTE=new URL('./',location.href).href;
+// app किसी भी तरह खुले (preview, APK), पता हमेशा सही रहे
+const REMOTE=/^https?:$/.test(location.protocol)?new URL('./',location.href).href:'https://bhupenderglw382-art.github.io/Sktc/';
 const BASE_COURSES=courses.map(c=>[...c]);
 let remoteInfo={};
 function remoteHidden(name){return !!(remoteInfo[name]||{}).hide;}
@@ -1250,7 +1276,7 @@ window.renderCourses();
 </script>
 <button id="sktcInstall" style="display:none;position:fixed;left:16px;bottom:16px;z-index:9999;background:#ffd166;color:#17203a;border:0;border-radius:99px;padding:12px 18px;font-weight:900">📲 App Install करें</button>
 <script>
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{let ev;const b=document.getElementById('sktcInstall');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.style.display='block'});
 b.onclick=()=>{b.style.display='none';ev&&ev.prompt();ev=null};
