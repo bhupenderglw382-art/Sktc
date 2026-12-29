@@ -129,6 +129,24 @@ body.festival-day{background:linear-gradient(180deg,var(--f1),#0b1020 520px) #0b
 @keyframes festfall{from{transform:translateY(-10vh) rotate(-15deg)}to{transform:translateY(110vh) rotate(25deg)}}
 @keyframes festrise{from{transform:translateY(110vh) rotate(-12deg)}to{transform:translateY(-10vh) rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){.fest-sky{display:none}}
+
+/* About / Privacy / Contact pages */
+.legal-links{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.legal-links button{background:#1b2744;border:1px solid #405077;color:#e8edfb;border-radius:9px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}
+.info-overlay{position:fixed;inset:0;z-index:10020;background:#000b;display:none;align-items:center;justify-content:center;padding:14px}
+.info-overlay.show{display:flex}.info-card{width:min(760px,100%);max-height:90vh;overflow:auto;background:#151d35;color:#f4f7ff;border:1px solid #405077;border-radius:18px;padding:18px;box-shadow:0 24px 70px #0009}
+.info-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;background:#151d35;padding:4px 0 12px;border-bottom:1px solid #2a3658}
+.info-head h2{margin:0;font-size:21px}.info-content{font-size:14px;line-height:1.75;color:#d8e0f3}.info-content h3{color:#ffd166;margin:18px 0 5px;font-size:16px}.info-content a{color:#61d9ed;overflow-wrap:anywhere}.info-content li{margin:5px 0}
+
+/* Adsterra placements: keep ads separated from study controls */
+.ad-slot{display:flex;justify-content:center;align-items:center;max-width:100%;margin:18px auto;padding:8px 0;overflow:hidden;text-align:center}
+.ad-slot.native{min-height:70px}
+.ad-slot.banner-320{min-height:66px}
+.ad-slot.banner-300{min-height:266px}
+.ad-slot.banner-468{min-height:76px;width:100%;}
+.ad-slot.banner-468 iframe{max-width:100%;}
+.ad-slot iframe{max-width:100%}
+@media(max-width:360px){.ad-slot.banner-320{transform:scale(.94);transform-origin:center}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f55c9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23101a3d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M50%2013%2086%2029%2050%2045%2014%2029Z%22%20fill%3D%22%23ffd166%22/%3E%3Cpath%20d%3D%22M30%2039v11q20%2013%2040%200V39L50%2048Z%22%20fill%3D%22%23f4a62a%22/%3E%3Cpath%20d%3D%22M82%2031v19%22%20stroke%3D%22%23ffd166%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2253%22%20r%3D%224%22%20fill%3D%22%23ffd166%22/%3E%3Cpath%20d%3D%22M48%2065Q33%2055%2014%2061v24q19-6%2034%204ZM52%2065q15-10%2034-4v24q-19-6-34%204Z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <style>
@@ -143,8 +161,6 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .course{position:relative}.course>.newb{position:absolute;z-index:2;top:6px;right:6px}
 </style>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9951702387638278"
-     crossorigin="anonymous"></script>
 </head>
 <body>
 <header><div class="nav">
@@ -167,17 +183,51 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
     <div class="banner-credit">Developed by <b>Rajeev</b></div>
   </div>
 </section>
+
+<!-- Native Banner removed: use fixed-size banner units to avoid text-style native creatives. -->
+
+<!-- AdSense placement reserved: add the official AdSense code here only after site approval and publisher/ad-unit IDs are issued. -->
 <div class="stats">
   <div class="stat"><b id="courseCount">20+</b><span>Study Courses</span></div>
   <div class="stat"><b>₹5</b><span>प्रति कोर्स</span></div>
   <div class="stat"><b>24×7</b><span>Learn Anytime</span></div>
 </div>
+
+<!-- Adsterra Banner 468x60: Home page, above course list -->
+<div class="ad-slot banner-468" aria-label="Advertisement">
+  <script>
+    atOptions = {
+      'key' : 'b1dabb7bb1eed6a1059c690cdecfd288',
+      'format' : 'iframe',
+      'height' : 60,
+      'width' : 468,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bicea.org/22/b1dabb7bb1eed6a1059c690cdecfd288"></script>
+</div>
+
 <section id="courses">
  <div class="sectionhead"><div><h2>सभी कोर्स</h2><p>अपना कोर्स चुनें और तैयारी शुरू करें।</p></div></div>
  <div class="tools"><input class="search" id="search" placeholder="कोर्स खोजें... जैसे CET, Maths, GK" oninput="renderCourses()"></div>
  <div class="filters" id="filters"></div>
  <div class="grid" id="courseGrid"></div>
 </section>
+
+<!-- Adsterra Banner 320x50 -->
+<div class="ad-slot banner-320" aria-label="Advertisement">
+  <script>
+    atOptions = {
+      'key' : '9f7b3e45e5fec2ad3be68381a23d0f0a',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bicea.org/22/9f7b3e45e5fec2ad3be68381a23d0f0a"></script>
+</div>
+
 <section id="quizSection" style="display:none">
  <div class="sectionhead"><div><h2 id="quizHeading">Rajasthan GK Test</h2><p id="quizSub"></p></div><button class="btn secondary" onclick="exitQuiz()">कोर्स पर वापस</button></div>
  <div class="quizwrap" id="quizBox"></div>
@@ -215,6 +265,21 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  <div class="feature"><i>📰</i><b>Current Affairs</b><span>राजस्थान और राष्ट्रीय अपडेट</span></div>
  <div class="feature"><i>🎯</i><b>Practice Sets</b><span>टॉपिक के अनुसार प्रैक्टिस</span></div>
 </section>
+
+<!-- Adsterra Banner 300x250 -->
+<div class="ad-slot banner-300" aria-label="Advertisement">
+  <script>
+    atOptions = {
+      'key' : 'fe69b46fb740324a89f3876e561069fb',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bicea.org/22/fe69b46fb740324a89f3876e561069fb"></script>
+</div>
+
 <div class="notice">भुगतान के लिए अपना पसंदीदा UPI ऐप चुनें और स्क्रीन पर दिए गए निर्देशों का पालन करें।</div>
 </main>
 <div id="gradSyllabusView" class="pdfview" role="dialog" aria-modal="true" aria-label="CET Graduation Level Official Syllabus 2026">
@@ -226,7 +291,16 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  </div>
  <div class="pdfscroll" id="gradSyllabusScroll" onscroll="pageGradSyllabus()"><div id="gradSyllabusList"></div></div>
 </div>
-<footer>© 2026 SKTC PLUS · Smart Kids Tuition Classes<br>Study • Practice • Achieve<br><span style="color:#ffd166;font-weight:800">Developed by Rajeev</span></footer>
+<footer>© 2026 SKTC PLUS · Smart Kids Tuition Classes<br>Study • Practice • Achieve<br><span style="color:#ffd166;font-weight:800">Developed by Rajeev</span><br>
+ <div class="legal-links" aria-label="जानकारी और नीतियाँ">
+  <button type="button" onclick="openInfoPage('about')">About Us</button>
+  <button type="button" onclick="openInfoPage('privacy')">Privacy Policy</button>
+  <button type="button" onclick="openInfoPage('contact')">Contact Us</button>
+ </div>
+</footer>
+<div class="info-overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle" onclick="if(event.target===this)closeInfoPage()">
+ <article class="info-card"><div class="info-head"><h2 id="infoTitle">जानकारी</h2><button class="btn secondary" type="button" onclick="closeInfoPage()">✕ बंद</button></div><div id="infoContent" class="info-content"></div></article>
+</div>
 
 <div class="modalback" id="payModal" role="dialog" aria-modal="true">
  <div class="modal" id="modalBody"></div>
@@ -1287,4 +1361,18 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.style.displ
 b.onclick=()=>{b.style.display='none';ev&&ev.prompt();ev=null};
 addEventListener('appinstalled',()=>b.style.display='none');})();
 </script>
+
+<script>
+(function(){
+ const pages={
+  about:{title:'About SKTC PLUS',html:`<p><strong>SKTC PLUS</strong> is an educational learning and practice platform presented by Smart Kids Tuition Classes.</p><p>यहाँ विद्यार्थियों को राजस्थान प्रतियोगी परीक्षाओं और स्कूल स्टडी की तैयारी के लिए कोर्स, अध्ययन सामग्री, PDF नोट्स, MCQ, Mock Tests और Scorecard जैसी सुविधाएँ उपलब्ध कराने का उद्देश्य है।</p><h3>हमारा उद्देश्य</h3><p>विद्यार्थियों को पढ़ाई और अभ्यास के लिए एक सरल डिजिटल मंच उपलब्ध कराना। उपलब्ध सामग्री और कोर्स समय-समय पर अपडेट किए जा सकते हैं।</p><h3>संचालन</h3><p>Smart Kids Tuition Classes<br>Developed by Rajeev</p>`},
+  privacy:{title:'Privacy Policy',html:`<p><strong>Last updated: 28 December 2026</strong></p><p>यह Privacy Policy बताती है कि SKTC PLUS वेबसाइट/ऐप का उपयोग करते समय जानकारी किस प्रकार संभाली जा सकती है।</p><h3>1. ऐप का उपयोग</h3><p>SKTC PLUS शैक्षिक कोर्स, PDF सामग्री, प्रश्नोत्तरी और अभ्यास सुविधाएँ उपलब्ध कराता है। बाहरी वेबसाइटों या PDF लिंक खोलने पर उन सेवाओं की अपनी privacy policies लागू हो सकती हैं।</p><h3>2. डिवाइस पर सेव जानकारी</h3><p>कुछ सुविधाएँ आपके डिवाइस के browser storage (जैसे local storage) में कोर्स unlock स्थिति, पसंदीदा/बुकमार्क, टेस्ट या ऐप की उपयोग-संबंधी सेटिंग्स जैसी जानकारी रख सकती हैं। यह जानकारी सामान्यतः उसी डिवाइस और browser तक सीमित रहती है। Browser data हटाने पर यह मिट सकती है।</p><h3>3. WhatsApp संपर्क</h3><p>यदि आप कोर्स सहायता या access key के लिए WhatsApp पर संपर्क करते हैं, तो आपके द्वारा भेजा गया मोबाइल नंबर, संदेश और भुगतान-संबंधी जानकारी WhatsApp के माध्यम से साझा होती है। WhatsApp की अपनी privacy policy लागू होती है। कृपया अनावश्यक निजी या वित्तीय जानकारी साझा न करें।</p><h3>4. विज्ञापन और Cookies</h3><p>इस संस्करण में कोई सक्रिय Google AdSense विज्ञापन कोड शामिल नहीं है। भविष्य में विज्ञापन सेवा जोड़े जाने पर संबंधित विज्ञापन प्रदाता cookies या समान तकनीकों का उपयोग कर सकता है। विज्ञापन जोड़ने से पहले इस नीति को लागू सेवाओं, सहमति और बच्चों/किशोरों से संबंधित नियमों के अनुसार अपडेट किया जाएगा।</p><h3>5. बच्चों और विद्यार्थियों की गोपनीयता</h3><p>यह एक शैक्षिक मंच है। विद्यार्थी ऐप में अनावश्यक व्यक्तिगत जानकारी न दें। अभिभावक बच्चों की ऑनलाइन गतिविधि में मार्गदर्शन करें।</p><h3>6. सुरक्षा और तृतीय-पक्ष सेवाएँ</h3><p>हम उचित सावधानी रखने का प्रयास करते हैं, लेकिन इंटरनेट, GitHub Pages, WhatsApp और अन्य बाहरी सेवाओं की उपलब्धता या सुरक्षा पर हमारा पूर्ण नियंत्रण नहीं है।</p><h3>7. नीति में बदलाव</h3><p>ऐप की सुविधाओं या कानूनी आवश्यकताओं में बदलाव होने पर यह नीति अपडेट की जा सकती है। अपडेटेड नीति इसी पेज पर दिखाई जाएगी।</p><h3>8. संपर्क</h3><p>Privacy से जुड़े सवालों के लिए <a href="https://wa.me/919636615416" target="_blank" rel="noopener">Smart Kids Tuition Classes से WhatsApp पर संपर्क करें</a>।</p>`},
+  contact:{title:'Contact Us',html:`<p>SKTC PLUS से संबंधित कोर्स, PDF, टेस्ट या तकनीकी सहायता के लिए संपर्क करें।</p><h3>Smart Kids Tuition Classes</h3><p>कोर्स सहायता और ऐप संबंधी प्रश्नों के लिए WhatsApp पर संदेश भेजें।</p><p><a href="https://wa.me/919636615416" target="_blank" rel="noopener">WhatsApp पर संपर्क करें</a></p><p>कृपया संदेश में समस्या का संक्षिप्त विवरण दें। भुगतान सहायता के लिए OTP, UPI PIN, पासवर्ड या कार्ड विवरण कभी साझा न करें।</p>`}
+ };
+ window.openInfoPage=function(key){const p=pages[key];if(!p)return;document.getElementById('infoTitle').textContent=p.title;document.getElementById('infoContent').innerHTML=p.html;document.getElementById('infoOverlay').classList.add('show');document.body.style.overflow='hidden'};
+ window.closeInfoPage=function(){document.getElementById('infoOverlay').classList.remove('show');document.body.style.overflow=''};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfoPage()});
+})();
+</script>
+
 </body></html>
