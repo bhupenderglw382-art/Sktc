@@ -273,7 +273,16 @@
     }
   ]
 },
-        "कोशिका: जीवन की इकाई",
+        {
+  "name": "कोशिका: जीवन की इकाई",
+  "notes": [
+    {
+      "title": "कोशिका: जीवन की इकाई NEET Notes PDF",
+      "file": "Koshika_Notes.pdf",
+      "type": "pdf"
+    }
+  ]
+},
                   {
             "name": "जैव अणु",
             "notes": [
